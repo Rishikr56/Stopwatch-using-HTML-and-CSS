@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StopWatch And Timer</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body
+    class="min-h-screen bg-gray-950 flex flex-col items-center justify-start py-12 px-4"
+  >
+    <h1
+      class="text-3xl font-bold text-white tracking-widest uppercase mb-10 letter-spacing-4"
+    >
+      ⏱ StopWatch
+    </h1>
+
+    <div
+      class="bg-gray-900 rounded-3xl shadow-2xl p-10 w-full max-w-sm border border-gray-800 flex flex-col items-center gap-6"
+    >
+      <div
+        class="bg-gray-950 rounded-2xl px-8 py-6 w-full text-center border border-gray-800"
+      >
+        <span id="min" class="text-6xl font-mono font-bold text-white">00</span>
+        <span class="text-6xl font-mono font-bold text-gray-500">:</span>
+        <span id="sec" class="text-6xl font-mono font-bold text-white">00</span>
+        <span class="text-4xl font-mono font-bold text-gray-600">.</span>
+        <span
+          id="milisecond"
+          class="text-4xl font-mono font-semibold text-indigo-400"
+          >0</span
+        >
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 w-full">
+        <button
+          onclick="start()"
+          class="col-span-2 bg-indigo-600 hover:bg-indigo-500 active:scale-95 text-white font-semibold py-3 rounded-xl transition-all duration-150 text-base tracking-wide"
+        >
+          ▶ Start
+        </button>
+        <button
+          onclick="stop()"
+          class="bg-gray-700 hover:bg-gray-600 active:scale-95 text-white font-semibold py-3 rounded-xl transition-all duration-150 text-sm"
+        >
+          ⏸ Stop
+        </button>
+        <button
+          onclick="clearStopWatch()"
+          class="bg-red-600 hover:bg-red-500 active:scale-95 text-white font-semibold py-3 rounded-xl transition-all duration-150 text-sm"
+        >
+          ✕ Clear
+        </button>
+        <button
+          disabled
+          id="mark"
+          onclick="mark()"
+          class="col-span-2 bg-emerald-700 hover:bg-emerald-600 active:scale-95 disabled:opacity-30 disabled:cursor-not-allowed text-white font-semibold py-3 rounded-xl transition-all duration-150 text-sm"
+        >
+          🚩 Mark
+        </button>
+      </div>
+    </div>
+
+    <table
+      id="list"
+      class="hidden mt-8 w-full max-w-sm bg-gray-900 rounded-2xl border border-gray-800 overflow-hidden text-sm"
+    >
+      <tr class="bg-gray-800 text-gray-400 uppercase text-xs tracking-widest">
+        <th class="py-3 px-5 text-left">Sr. No</th>
+        <th class="py-3 px-5 text-right">Timing</th>
+      </tr>
+    </table>
+
+    <script src="script.js"></script>
+  </body>
+</html>
